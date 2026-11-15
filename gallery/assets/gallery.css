@@ -3,9 +3,52 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+.gallery-app {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.gallery-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 34rem);
+  gap: 1.25rem;
+  padding-block: 0.25rem;
+}
+
+.gallery-control {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.gallery-summary,
 .gallery-grid {
   display: grid;
+  width: min(100%, 80rem);
+  margin-inline: auto;
   gap: 1rem;
+}
+
+.gallery-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.gallery-stat {
+  min-width: 0;
+}
+
+.gallery-stat-value {
+  font-size: clamp(1rem, 2.3cqw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.gallery-history {
+  display: grid;
+  min-width: 0;
 }
 
 @container g3-app-shell (width >= 48rem) {
@@ -13,26 +56,21 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery-wide {
+  .gallery-wide,
+  .gallery-history {
     grid-column: 1 / -1;
   }
 }
 
-.gallery-switches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  font-size: 0.875rem;
-}
+@container g3-app-shell (width >= 64rem) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 
-.gallery-switches a {
-  color: var(--g3-color-accent);
-}
-
-.gallery-switches a[aria-current="page"] {
-  color: var(--g3-color-text);
-  font-weight: 600;
-  text-decoration: none;
+  .gallery-history {
+    grid-column: span 2;
+  }
 }
 
 .gallery-holding {

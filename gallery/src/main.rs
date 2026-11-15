@@ -3,7 +3,10 @@
 
 use dioxus::prelude::*;
 use g3_charts::prelude::*;
-use g3_ui::{AppWrapper, Card, ComponentMode, Content, ContentWidth, Header, Theme};
+use g3_ui::{
+    AppWrapper, Card, ComponentMode, Content, ContentWidth, Header, Look, SegmentButton,
+    SegmentGroup, Text, TextTone, TextVariant, Theme, reveal_theme,
+};
 
 mod data;
 
@@ -30,51 +33,117 @@ fn App() -> Element {
 }
 
 #[component]
-fn Gallery(theme: String, mode: String) -> Element {
-    let dark = theme == "dark";
-    let ios = mode == "ios";
-    let app_theme = if dark {
-        Theme::default_dark()
-    } else {
-        Theme::default_light()
+fn Gallery(theme: ReadSignal<String>, mode: ReadSignal<String>) -> Element {
+    let mut dark = use_signal(|| theme() == "dark");
+    let mut appearance = use_signal(|| {
+        if mode() == "ios" {
+            ComponentMode::Ios
+        } else {
+            ComponentMode::Md
+        }
+    });
+    let mut origin = use_signal(|| None::<(f64, f64)>);
+    let mut revealing = use_signal(|| false);
+    use_effect(move || dark.set(theme() == "dark"));
+    use_effect(move || {
+        appearance.set(if mode() == "ios" {
+            ComponentMode::Ios
+        } else {
+            ComponentMode::Md
+        });
+    });
+
+    let app_theme = gallery_theme(dark());
+    let record_origin = move |event: PointerEvent| {
+        let point = event.client_coordinates();
+        origin.set(Some((point.x, point.y)));
     };
-    let app_mode = if ios {
-        ComponentMode::Ios
-    } else {
-        ComponentMode::Md
+    let change_theme = move |next: bool| {
+        if revealing() {
+            return;
+        }
+        revealing.set(true);
+        let point = *origin.peek();
+        spawn(async move {
+            reveal_theme(point, move || dark.set(next)).await;
+            revealing.set(false);
+        });
+    };
+    let change_look = move |next: ComponentMode| {
+        if revealing() {
+            return;
+        }
+        revealing.set(true);
+        let point = *origin.peek();
+        spawn(async move {
+            reveal_theme(point, move || appearance.set(next)).await;
+            revealing.set(false);
+        });
     };
     let usd = ValueFormat::Currency {
         symbol: "$",
         decimals: 0,
     };
     let pct = ValueFormat::Percent { decimals: 1 };
-    let link = |theme: &str, mode: &str| Route::Gallery {
-        theme: theme.into(),
-        mode: mode.into(),
-    };
-    let theme_name = if dark { "dark" } else { "light" };
-    let mode_name = if ios { "ios" } else { "md" };
 
     rsx! {
         document::Link { rel: "stylesheet", href: GALLERY_CSS }
         ChartStyles {}
-        AppWrapper { theme: app_theme, mode: app_mode,
-            Header { title: "g3-charts" }
-            Content { width: ContentWidth::Wide,
-                nav { class: "gallery-switches", aria_label: "Gallery appearance",
-                    Link { to: link("light", mode_name), aria_current: (!dark).then_some("page"), "Light" }
-                    Link { to: link("dark", mode_name), aria_current: dark.then_some("page"), "Dark" }
-                    Link { to: link(theme_name, "md"), aria_current: (!ios).then_some("page"), "Material" }
-                    Link { to: link(theme_name, "ios"), aria_current: ios.then_some("page"), "iOS" }
+        AppWrapper { theme: app_theme, mode: appearance(), class: "gallery-app",
+            Header { title: "g3-charts",
+                toolbar: rsx! {
+                    div { class: "gallery-controls", onpointerdown: record_origin,
+                        div { class: "gallery-control",
+                            Text { variant: TextVariant::Caption, tone: TextTone::Secondary, "Theme" }
+                            SegmentGroup { value: dark, aria_label: "Theme", defer_selection: true, onchange: change_theme,
+                                SegmentButton { value: false, disabled: revealing(), "Light" }
+                                SegmentButton { value: true, disabled: revealing(), "Dark" }
+                            }
+                        }
+                        div { class: "gallery-control",
+                            Text { variant: TextVariant::Caption, tone: TextTone::Secondary, "Look" }
+                            SegmentGroup { value: appearance, aria_label: "Look", defer_selection: true, onchange: change_look,
+                                SegmentButton { value: ComponentMode::Ios, disabled: revealing(), "iOS" }
+                                SegmentButton { value: ComponentMode::Md, disabled: revealing(), "Material" }
+                            }
+                        }
+                    }
+                },
+            }
+            Content { width: ContentWidth::Full, class: "gallery-content",
+                div { class: "gallery-summary",
+                    Card { class: "gallery-stat",
+                        Text { variant: TextVariant::Caption, tone: TextTone::Secondary, "Invested" }
+                        Text { variant: TextVariant::Title, class: "gallery-stat-value", "$100,000" }
+                    }
+                    Card { class: "gallery-stat",
+                        Text { variant: TextVariant::Caption, tone: TextTone::Secondary, "Asset classes" }
+                        Text { variant: TextVariant::Title, class: "gallery-stat-value", "4" }
+                    }
+                    Card { class: "gallery-stat",
+                        Text { variant: TextVariant::Caption, tone: TextTone::Secondary, "Monthly deposit" }
+                        Text { variant: TextVariant::Title, class: "gallery-stat-value", "$1,000" }
+                    }
                 }
                 div { class: "gallery-grid",
-                    Card { title: "Donut",
+                    Card { title: "Asset allocation", subtitle: "Holdings by asset class", class: "gallery-allocation",
                         Donut {
                             slices: data::classes(),
                             title: "Holdings by asset class",
                             description: "US stocks are just over half of the portfolio.",
                             format: usd,
                             center_label: "Invested",
+                        }
+                    }
+                    div { class: "gallery-history",
+                        Card { title: "Portfolio value", subtitle: "Five years of daily values",
+                            LineChart {
+                                series: data::history(1_826),
+                                title: "Portfolio value and contributions",
+                                description: "Daily value since January 2021, with the total paid in.",
+                                y_format: usd,
+                                height: "22rem",
+                            }
                         }
                     }
                     Card { title: "Pie",
@@ -120,16 +189,6 @@ fn Gallery(theme: String, mode: String) -> Element {
                         }
                     }
                     div { class: "gallery-wide",
-                        Card { title: "Portfolio value, five years daily",
-                            LineChart {
-                                series: data::history(1_826),
-                                title: "Portfolio value and contributions",
-                                description: "Daily value since January 2021, with the total paid in.",
-                                y_format: usd,
-                            }
-                        }
-                    }
-                    div { class: "gallery-wide",
                         Card { title: "Stress: 10,000 points",
                             LineChart {
                                 series: data::stress(10_000),
@@ -156,4 +215,21 @@ fn Gallery(theme: String, mode: String) -> Element {
             }
         }
     }
+}
+
+/// Shared surface treatment; colors stay with g3-ui's light and dark themes.
+fn gallery_theme(dark: bool) -> Theme {
+    let mut theme = if dark {
+        Theme::default_dark()
+    } else {
+        Theme::default_light()
+    };
+    theme.look = Look {
+        background: Some("radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--g3-color-accent) 7%, transparent), transparent 65%)".into()),
+        card_radius: Some("1.25rem".into()),
+        card_border: Some("1px solid color-mix(in srgb, var(--g3-color-border) 65%, transparent)".into()),
+        card_shadow: Some("0 12px 32px color-mix(in srgb, var(--g3-color-text) 6%, transparent)".into()),
+        ..Look::default()
+    };
+    theme
 }

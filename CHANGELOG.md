@@ -8,6 +8,7 @@ All notable changes to g3-charts are recorded here. The format follows
 
 ### Added
 
+- The gallery uses header toolbar segments for theme and platform appearance, with the new look revealed in a circle from the pressed control. A wider dashboard pairs allocation and history charts, adds compact portfolio totals, and uses rounded surfaces and consistent typography in both themes.
 - `Donut`, with a centre label, a pie mode (`hole: Some(0.0)`), a legend, and
   slice selection.
 - `Sunburst` for nested allocations, with an optional `actual` tree drawn as
