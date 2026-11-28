@@ -46,8 +46,11 @@ manganis = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
 dioxus-signals = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
 dioxus-vdom-template = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
 lazy-js-bundle = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
-dioxus-icons = { git = "https://github.com/Gateway3B/dioxus-icons", branch = "main" }
-dioxus-sdk-time = { git = "https://github.com/Gateway3B/sdk", branch = "main" }
+# dioxus-icons 0.2.0-alpha.4 asks crates.io for these.
+dioxus-core = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
+dioxus-vdom = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
+# Replaces dioxus-sdk-time; part of the Dioxus repo since 0.8.0-alpha.4.
+dioxus-timers = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
 g3-ui = { git = "https://github.com/g3techhq/g3-ui", branch = "main" }
 g3-route-transitions = { git = "https://github.com/g3techhq/g3-route-transitions", branch = "main" }
 
