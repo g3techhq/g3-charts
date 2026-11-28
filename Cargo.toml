@@ -18,12 +18,12 @@ name = "g3_charts"
 path = "src/lib.rs"
 
 [dependencies]
-dioxus = { version = "=0.8.0-alpha.3", default-features = false, features = ["lib"] }
-manganis = "=0.8.0-alpha.3"
+dioxus = { version = "=0.8.0-alpha.4", default-features = false, features = ["lib"] }
+manganis = "=0.8.0-alpha.4"
 g3-ui = "0.7"
 
 [dev-dependencies]
-dioxus-ssr = "=0.8.0-alpha.3"
+dioxus-ssr = "=0.8.0-alpha.4"
 
 [patch.crates-io]
 # Dioxus fork (upstream main + g3 commits; see G3-PATCHES.md there), the same

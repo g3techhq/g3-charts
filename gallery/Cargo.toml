@@ -6,7 +6,7 @@ publish = false
 description = "Every g3-charts chart, server-rendered and hydrated, in light and dark, md and ios."
 
 [dependencies]
-dioxus = { version = "=0.8.0-alpha.3", features = ["fullstack", "router"] }
+dioxus = { version = "=0.8.0-alpha.4", features = ["fullstack", "router"] }
 g3-ui = "0.7"
 g3-charts = { path = ".." }
 
