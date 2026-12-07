@@ -17,6 +17,11 @@ include = ["/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICEN
 name = "g3_charts"
 path = "src/lib.rs"
 
+[features]
+# Dioxus Native (Blitz), which loads no asset stylesheets: `ChartStyles` puts the
+# stylesheet's text in instead.
+native = []
+
 [dependencies]
 dioxus = { version = "=0.8.0-alpha.4", default-features = false, features = ["lib"] }
 manganis = "=0.8.0-alpha.4"

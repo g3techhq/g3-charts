@@ -134,9 +134,16 @@ pub(crate) fn frame_class(kind: &str, class: Option<&str>) -> String {
 /// the client must render the same ones.
 #[component]
 pub fn ChartStyles() -> Element {
-    rsx! {
+    #[cfg(feature = "native")]
+    let stylesheet = rsx! {
+        document::Style { {include_str!("../../assets/g3-charts.css")} }
+    };
+    #[cfg(not(feature = "native"))]
+    let stylesheet = rsx! {
         document::Link { rel: "stylesheet", href: crate::CHARTS_CSS }
-    }
+    };
+
+    stylesheet
 }
 
 #[cfg(test)]
