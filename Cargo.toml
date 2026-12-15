@@ -41,7 +41,7 @@ dioxus-core = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
 dioxus-vdom = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
 # Replaces dioxus-sdk-time; part of the Dioxus repo since 0.8.0-alpha.4.
 dioxus-timers = { git = "https://github.com/Gateway3B/dioxus", branch = "main" }
-# g3 crates are not published until Dioxus 0.8.0:
+# g3 crates: their `main`, ahead of crates.io.
 g3-ui = { git = "https://github.com/g3techhq/g3-ui", branch = "main" }
 g3-route-transitions = { git = "https://github.com/g3techhq/g3-route-transitions", branch = "main" }
 

@@ -14,7 +14,7 @@ only what is specific to charts. The design and its reasons are in
 
 | Piece | Version | Reference |
 | --- | --- | --- |
-| Dioxus | 0.8.0-alpha.3, from the [Gateway3B/dioxus](https://github.com/Gateway3B/dioxus) fork | the fork's source, not the 0.7 guide |
+| Dioxus | 0.8.0-alpha.4, from the [Gateway3B/dioxus](https://github.com/Gateway3B/dioxus) fork | the fork's source, not the 0.7 guide |
 | g3-ui | 0.7 | `ComponentMode`, `merge_classes`, the theme tokens |
 | Rust | 1.88+, edition 2024 | `rust-toolchain.toml` |
 

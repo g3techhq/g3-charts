@@ -6,6 +6,8 @@ All notable changes to g3-charts are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - The gallery uses header toolbar segments for theme and platform appearance, with the new look revealed in a circle from the pressed control. A wider dashboard pairs allocation and history charts, adds compact portfolio totals, and uses rounded surfaces and consistent typography in both themes.
