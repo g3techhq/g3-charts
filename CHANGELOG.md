@@ -4,7 +4,12 @@ All notable changes to g3-charts are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-17
+
+### Changed
+
+- **Breaking:** built on g3-ui 0.8. An app on g3-charts 0.2 uses g3-ui 0.8,
+  or it builds two copies of g3-ui.
 
 ## [0.1.0] - 2026-12-14
 

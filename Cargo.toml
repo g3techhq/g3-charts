@@ -1,6 +1,6 @@
 [package]
 name = "g3-charts"
-version = "0.1.0"
+version = "0.2.0"
 
 edition = "2024"
 rust-version = "1.88"
@@ -20,7 +20,7 @@ path = "src/lib.rs"
 [dependencies]
 dioxus = { version = "=0.8.0-alpha.4", default-features = false, features = ["lib"] }
 manganis = "=0.8.0-alpha.4"
-g3-ui = "0.7"
+g3-ui = "0.8"
 
 [dev-dependencies]
 dioxus-ssr = "=0.8.0-alpha.4"
