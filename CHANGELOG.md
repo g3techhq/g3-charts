@@ -6,7 +6,7 @@ All notable changes to g3-charts are recorded here. The format follows
 
 ## [Unreleased]
 
-Becomes 0.3.0.
+## [0.3.0] - 2026-12-18
 
 ### Changed
 
